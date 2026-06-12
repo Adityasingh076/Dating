@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Yayy! 🎉</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --rose: #e8405a;
+        --blush: #f7a8b8;
+        --cream: #fff5f7;
+        --deep: #1a0510;
+        --gold: #f0c060;
+      }
+
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+
+      body {
+        min-height: 100vh;
+        background: var(--deep);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+        font-family: 'DM Sans', sans-serif;
+        position: relative;
+      }
+
+      .bg-layer {
+        position: fixed;
+        inset: 0;
+        background: radial-gradient(ellipse at 30% 40%, #3d0a2a 0%, transparent 55%),
+                    radial-gradient(ellipse at 70% 70%, #1e0830 0%, transparent 50%),
+                    #0d0210;
+        z-index: 0;
+        animation: bgShift 5s ease-in-out infinite alternate;
+      }
+
+      @keyframes bgShift {
+        to {
+          background: radial-gradient(ellipse at 70% 60%, #3d0a2a 0%, transparent 55%),
+                      radial-gradient(ellipse at 30% 30%, #1e0830 0%, transparent 50%),
+                      #0d0210;
+        }
+      }
+
+      /* Confetti */
+      .confetti {
+        position: fixed;
+        width: 8px;
+        height: 8px;
+        animation: confettiFall linear infinite;
+        z-index: 1;
+        pointer-events: none;
+        border-radius: 2px;
+      }
+
+      @keyframes confettiFall {
+        0% { transform: translateY(-10vh) rotate(0deg); opacity: 1; }
+        100% { transform: translateY(110vh) rotate(720deg); opacity: 0.4; }
+      }
+
+      .petal {
+        position: fixed;
+        font-size: 1.2rem;
+        opacity: 0;
+        animation: floatPetal linear infinite;
+        z-index: 1;
+        pointer-events: none;
+      }
+
+      @keyframes floatPetal {
+        0% { transform: translateY(110vh) rotate(0deg); opacity: 0; }
+        10% { opacity: 0.7; }
+        90% { opacity: 0.4; }
+        100% { transform: translateY(-10vh) rotate(720deg); opacity: 0; }
+      }
+
+      .card {
+        position: relative;
+        z-index: 10;
+        background: rgba(255, 245, 247, 0.04);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border: 1px solid rgba(248, 168, 184, 0.2);
+        border-radius: 32px;
+        padding: 52px 56px;
+        max-width: 500px;
+        width: 90%;
+        text-align: center;
+        box-shadow: 0 30px 80px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.08);
+        animation: cardEntry 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        transform: scale(0.85);
+        opacity: 0;
+      }
+
+      @keyframes cardEntry {
+        to { transform: scale(1); opacity: 1; }
+      }
+
+      .card::before {
+        content: '';
+        position: absolute;
+        top: 0; left: 15%; right: 15%;
+        height: 2px;
+        background: linear-gradient(90deg, transparent, var(--rose), var(--gold), var(--blush), transparent);
+        border-radius: 2px;
+        animation: shimmer 2s linear infinite;
+        background-size: 200% 100%;
+      }
+
+      @keyframes shimmer {
+        0% { background-position: -200% 0; }
+        100% { background-position: 200% 0; }
+      }
+
+      .eyebrow {
+        font-size: 0.72rem;
+        letter-spacing: 0.25em;
+        text-transform: uppercase;
+        color: var(--gold);
+        opacity: 0.8;
+        margin-bottom: 20px;
+        animation: fadeUp 0.8s 0.3s both;
+      }
+
+      @keyframes fadeUp {
+        from { opacity: 0; transform: translateY(12px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+
+      .big-emoji {
+        font-size: 3.5rem;
+        display: block;
+        margin-bottom: 16px;
+        animation: bigBounce 0.6s 0.4s both, bounceLoop 1.5s 1s ease-in-out infinite;
+      }
+
+      @keyframes bigBounce {
+        0% { transform: scale(0) rotate(-15deg); opacity: 0; }
+        70% { transform: scale(1.3) rotate(5deg); opacity: 1; }
+        100% { transform: scale(1) rotate(0deg); opacity: 1; }
+      }
+
+      @keyframes bounceLoop {
+        0%, 100% { transform: translateY(0) scale(1); }
+        50% { transform: translateY(-10px) scale(1.05); }
+      }
+
+      h1 {
+        font-family: 'Playfair Display', serif;
+        font-size: clamp(1.8rem, 5vw, 2.6rem);
+        font-weight: 700;
+        color: var(--cream);
+        line-height: 1.25;
+        margin-bottom: 8px;
+        animation: fadeUp 0.8s 0.5s both;
+        opacity: 0;
+      }
+
+      h1 em {
+        font-style: italic;
+        color: var(--gold);
+      }
+
+      .tagline {
+        font-size: 0.9rem;
+        color: rgba(247,168,184,0.5);
+        margin-bottom: 30px;
+        animation: fadeUp 0.8s 0.6s both;
+        opacity: 0;
+      }
+
+      .gif-frame {
+        position: relative;
+        display: inline-block;
+        margin-bottom: 32px;
+        animation: fadeUp 0.8s 0.7s both;
+        opacity: 0;
+      }
+
+      .gif-frame::before {
+        content: '';
+        position: absolute;
+        inset: -3px;
+        border-radius: 22px;
+        background: linear-gradient(135deg, var(--gold), var(--rose), var(--blush), var(--gold));
+        background-size: 300% 300%;
+        animation: gradBorder 2.5s linear infinite;
+        z-index: -1;
+      }
+
+      @keyframes gradBorder {
+        0% { background-position: 0% 50%; }
+        100% { background-position: 300% 50%; }
+      }
+
+      .gif-frame img {
+        display: block;
+        width: 180px;
+        height: 180px;
+        object-fit: cover;
+        border-radius: 20px;
+        position: relative;
+        z-index: 1;
+      }
+
+      .btn-date {
+        font-family: 'DM Sans', sans-serif;
+        font-size: 0.95rem;
+        font-weight: 500;
+        padding: 16px 44px;
+        border: none;
+        border-radius: 100px;
+        cursor: pointer;
+        background: linear-gradient(135deg, var(--gold) 0%, #e0a030 100%);
+        color: var(--deep);
+        letter-spacing: 0.02em;
+        box-shadow: 0 8px 24px rgba(240, 192, 96, 0.4), inset 0 1px 0 rgba(255,255,255,0.3);
+        transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+        animation: fadeUp 0.8s 0.85s both;
+        opacity: 0;
+      }
+
+      .btn-date:hover {
+        transform: scale(1.08) translateY(-3px);
+        box-shadow: 0 14px 36px rgba(240, 192, 96, 0.6);
+      }
+
+      .btn-date:active {
+        transform: scale(0.96);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="bg-layer"></div>
+
+    <div class="card">
+      <span class="eyebrow">✦ it's a yes! ✦</span>
+      <span class="big-emoji">🎊</span>
+      <h1>Yayy! <em>Finally!</em></h1>
+      <p class="tagline">I knew you'd say yes 🥹</p>
+
+      <div class="gif-frame">
+        <img src="https://i.postimg.cc/wTDG30TB/yes.gif" alt="Happy celebration" />
+      </div>
+
+      <button class="btn-date" onclick="window.alert('📅 Let\'s fix a date soon! ❤️')">
+        💌 Let's Fix a Date
+      </button>
+    </div>
+
+    <script>
+      // Petals
+      const petals = ['🌸', '🌺', '🌷', '💮', '❀'];
+      for (let i = 0; i < 20; i++) {
+        const el = document.createElement('div');
+        el.className = 'petal';
+        el.textContent = petals[Math.floor(Math.random() * petals.length)];
+        el.style.left = Math.random() * 100 + 'vw';
+        el.style.fontSize = (0.7 + Math.random() * 1.5) + 'rem';
+        el.style.animationDuration = (7 + Math.random() * 10) + 's';
+        el.style.animationDelay = (Math.random() * 10) + 's';
+        document.body.appendChild(el);
+      }
+
+      // Confetti
+      const confettiColors = ['#e8405a', '#f7a8b8', '#f0c060', '#c084fc', '#60d0f0'];
+      for (let i = 0; i < 40; i++) {
+        const c = document.createElement('div');
+        c.className = 'confetti';
+        c.style.left = Math.random() * 100 + 'vw';
+        c.style.background = confettiColors[Math.floor(Math.random() * confettiColors.length)];
+        c.style.animationDuration = (4 + Math.random() * 6) + 's';
+        c.style.animationDelay = (Math.random() * 8) + 's';
+        c.style.transform = `rotate(${Math.random() * 360}deg)`;
+        c.style.width = c.style.height = (5 + Math.random() * 8) + 'px';
+        if (Math.random() > 0.5) c.style.borderRadius = '50%';
+        document.body.appendChild(c);
+      }
+    </script>
+  </body>
+</html>
